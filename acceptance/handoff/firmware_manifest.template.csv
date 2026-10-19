@@ -1,0 +1,18 @@
+component,hostname_or_role,serial,firmware_or_version,source,evidence_class
+dgx-system,dgx01,,,chassis label,MEASURED when filled
+dgx-system,dgx02,,,chassis label,MEASURED when filled
+dgx-system,dgx03,,,chassis label,MEASURED when filled
+dgx-system,dgx04,,,chassis label,MEASURED when filled
+gpu-driver,pod,,,"nvidia-smi",MEASURED when filled
+dgx-os,pod,,,DGX OS image id,MEASURED when filled
+nccl,pod,,,training image,MEASURED when filled
+mofed,pod,,,ofed_info,MEASURED when filled
+slurm,slurm-a,,,slurmctld -V,MEASURED when filled
+qm9700,ib-a,,,MLNX-OS,MEASURED when filled
+qm9700,ib-b,,,MLNX-OS,MEASURED when filled
+sn4600c,eth-a,,,switch version,MEASURED when filled
+sn4600c,eth-b,,,switch version,MEASURED when filled
+sn2201,oob-a,,,switch version,MEASURED when filled
+sn2201,oob-b,,,switch version,MEASURED when filled
+filesystem,hpfs,,,vendor version,MEASURED when filled
+isl-cable,ib-isl,,,datasheet lane count confirmed,SPEC when the datasheet is filed

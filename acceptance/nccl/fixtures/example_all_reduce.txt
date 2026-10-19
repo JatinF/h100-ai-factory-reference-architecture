@@ -1,0 +1,7 @@
+# EXAMPLE — NOT A MEASUREMENT
+# Synthetic nccl-tests table used only to test the parser.
+#                                                              out-of-place                       in-place
+#       size         count      type   redop    root     time   algbw   busbw #wrong     time   algbw   busbw #wrong
+#        (B)    (elements)                               (us)  (GB/s)  (GB/s)            (us)  (GB/s)  (GB/s)
+           1024           256     float     sum      -1     12.0     0.1     0.1      0     11.0     0.1     0.2      0
+     1073741824     268435456     float     sum      -1    800.0   340.0   440.0      0    790.0   345.0   451.2      0

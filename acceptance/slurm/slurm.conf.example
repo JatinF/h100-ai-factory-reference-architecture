@@ -1,0 +1,40 @@
+# Example Slurm controller configuration for the 32-GPU reference pod.
+# Replace every CHANGE_ME value. Do not copy passwords into git.
+# CPUs=112 matches the DGX H100 SPEC of 2 x 56 cores.
+# RealMemory is a placeholder until MemTotal is read on the installed node.
+
+ClusterName=h100-refarch
+SlurmctldHost=slurm-a
+SlurmctldHost=slurm-b
+SlurmUser=slurm
+StateSaveLocation=/var/spool/slurm/state
+SlurmdSpoolDir=/var/spool/slurmd
+
+SchedulerType=sched/backfill
+SelectType=select/cons_tres
+SelectTypeParameters=CR_Core_Memory
+GresTypes=gpu
+ProctrackType=proctrack/cgroup
+TaskPlugin=task/cgroup,task/affinity
+JobAcctGatherType=jobacct_gather/cgroup
+
+AccountingStorageType=accounting_storage/slurmdbd
+AccountingStorageHost=slurm-a
+JobCompType=jobcomp/none
+
+# Bound used by fault case F3. Adjust only with the acceptance record updated.
+KillWait=30
+UnkillableStepTimeout=120
+MessageTimeout=60
+
+ReturnToService=2
+SlurmctldTimeout=60
+SlurmdTimeout=60
+
+NodeName=dgx0[1-4] CPUs=112 Sockets=2 CoresPerSocket=56 ThreadsPerCore=1 RealMemory=2000000 Gres=gpu:h100:8 Feature=h100,sxm,ndr State=UNKNOWN
+PartitionName=h100 Nodes=dgx0[1-4] Default=YES MaxTime=3-00:00:00 State=UP OverSubscribe=EXCLUSIVE
+PartitionName=h100-long Nodes=dgx0[1-4] MaxTime=10-00:00:00 State=UP OverSubscribe=EXCLUSIVE
+PartitionName=h100-smoke Nodes=dgx0[1-4] MaxTime=02:00:00 PriorityTier=10 State=UP OverSubscribe=EXCLUSIVE
+
+# HealthCheckProgram=/opt/h100-refarch/acceptance/health/gpu_health_check.sh
+# HealthCheckInterval=300

@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  worksheet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sizing unit tests
+        working-directory: calc
+        run: python -m unittest test_sizing.py
+      - name: NCCL parser tests
+        working-directory: acceptance/nccl
+        run: python -m unittest test_parse_nccl.py
+      - name: IOR parser tests
+        working-directory: acceptance/storage
+        run: python -m unittest test_parse_ior.py
+      - name: Worksheet matches the model
+        run: python calc/size_factory.py --report /tmp/sizing_report.md --json /tmp/sizing_report.json && diff -u calc/sizing_report.json /tmp/sizing_report.json

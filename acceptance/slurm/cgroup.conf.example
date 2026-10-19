@@ -1,0 +1,8 @@
+# Cgroup isolation for the acceptance profile. MPS is off.
+CgroupPlugin=cgroup/v2
+ConstrainCores=yes
+ConstrainRAMSpace=yes
+ConstrainDevices=yes
+AllowedDevices=nodev
+AllowedDevices=dev
+AllowedDevices=char

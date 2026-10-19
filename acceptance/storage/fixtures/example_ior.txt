@@ -1,0 +1,4 @@
+# EXAMPLE — NOT A MEASUREMENT
+# Synthetic IOR summary used only to test the parser.
+Max Write: 39339.23 MiB/sec (41250.00 MB/sec)
+Max Read:  50067.94 MiB/sec (52500.00 MB/sec)

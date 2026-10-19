@@ -1,0 +1,12 @@
+# Bind GPUs to the CPU sockets on a DGX H100.
+# Confirm the CPU ranges against `nvidia-smi topo -m` before use.
+# The OSFP-to-GPU map in docs/compute-and-nvlink.md is the SPEC affinity reference.
+
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia0 CPUs=0-55
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia1 CPUs=0-55
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia2 CPUs=0-55
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia3 CPUs=0-55
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia4 CPUs=56-111
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia5 CPUs=56-111
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia6 CPUs=56-111
+NodeName=dgx0[1-4] Name=gpu Type=h100 File=/dev/nvidia7 CPUs=56-111

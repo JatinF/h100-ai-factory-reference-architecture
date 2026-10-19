@@ -1,0 +1,102 @@
+{
+  "evidence_policy": "SPEC, ASSUMPTION, and DERIVED values describe the proposed design. GATE values are future pass/fail thresholds. This file contains no MEASURED results.",
+  "cluster": {
+    "nodes": 4,
+    "gpus": 32,
+    "hbm3_GB": 2560,
+    "hbm_bandwidth_TBps": 107.2,
+    "fp8_sparse_PFLOPS": 126.656,
+    "fp8_dense_PFLOPS": 63.328,
+    "fp16_sparse_PFLOPS": 63.328,
+    "fp64_TFLOPS": 1088,
+    "nvlink_total_GBps_per_gpu": 900,
+    "nvlink_unidirectional_GBps_per_gpu": 450.0,
+    "nvlink_per_link_each_way_GBps": 25.0
+  },
+  "storage": {
+    "checkpoint_medium_TB": 0.98,
+    "checkpoint_large_TB": 5.67,
+    "checkpoint_retained_TB": 115.08,
+    "working_set_TB": 405.08,
+    "usable_minimum_TB": 506.35,
+    "raw_minimum_TB": 632.9375,
+    "stripes": 5,
+    "drives_per_stripe": 10,
+    "spare_drives": 5,
+    "installed_drives": 55,
+    "drive_TB": 15.36,
+    "raw_installed_TB": 768.0,
+    "usable_installed_TB": 614.4,
+    "storable_after_free_space_TB": 491.52,
+    "imaging_read_GBps": 40.96,
+    "per_gpu_read_model_GBps": 48.0,
+    "single_large_checkpoint_write_GBps": 18.9,
+    "concurrent_checkpoint_write_GBps": 37.8,
+    "attachment_line_rate_GBps": 100.0,
+    "attachment_goodput_GBps": 70.0,
+    "local_cache_TB_raid0": 122.88,
+    "planning_epp_W": 2700
+  },
+  "power": {
+    "compute_epp_W": 40800,
+    "infiniband_epp_W": 3440,
+    "inband_epp_W": 1640,
+    "oob_epp_W": 270,
+    "management_epp_W": 2640,
+    "storage_epp_W": 2700,
+    "support_epp_W": 10690,
+    "pod_epp_W": 51490,
+    "compute_racks": 2,
+    "compute_rack_epp_W": 20400,
+    "compute_rack_paths": 3,
+    "compute_path_minimum_W": 10200.0,
+    "support_rack_feed_minimum_W": 10690,
+    "dgx_heat_planning_guide_BTU_h": 139216,
+    "dgx_heat_user_guide_BTU_h": 154228,
+    "support_heat_BTU_h": 36475.79405677,
+    "cooling_plan_BTU_h": 190703.79405676998,
+    "cooling_plan_tons": 15.891982838064166,
+    "facility_airflow_CFM": 8083.93,
+    "dgx_nameplate_airflow_CFM": 4420,
+    "server_weight_kg": 521.8
+  },
+  "gates": {
+    "gpu_count": {
+      "value": 32,
+      "comparator": "==",
+      "unit": "GPUs",
+      "evidence_class": "DERIVED"
+    },
+    "storage_read_GBps": {
+      "value": 48.0,
+      "comparator": ">=",
+      "unit": "GB/s",
+      "evidence_class": "GATE"
+    },
+    "storage_write_GBps": {
+      "value": 37.8,
+      "comparator": ">=",
+      "unit": "GB/s",
+      "evidence_class": "GATE"
+    },
+    "nccl_intranode_allreduce_busbw_GBps": {
+      "value": 350,
+      "fractional_target_GBps": 337.5,
+      "comparator": ">=",
+      "unit": "GB/s",
+      "evidence_class": "GATE"
+    },
+    "nccl_internode_allreduce_busbw_GBps": {
+      "value": 35.0,
+      "comparator": ">=",
+      "unit": "GB/s",
+      "evidence_class": "GATE"
+    },
+    "nccl_repeat_cv_max": {
+      "value": 0.05,
+      "comparator": "<=",
+      "unit": "fraction",
+      "evidence_class": "GATE"
+    }
+  }
+}
