@@ -17,6 +17,9 @@ Figures marked `SPEC` come from the documents below. Pages were read on 2026-10-
 | QM9700 power and radix | [QM9700/QM9790 specifications](https://docs.nvidia.com/networking/display/QM97X0PUB/Specifications) | 64 × NDR, 51.2 Tb/s aggregate, 747 W typical passive, 1,720 W maximum with active cables. |
 | SN4600C | NVIDIA Spectrum-3 SN4000 hardware user manual, SN4600/SN4600C specifications | 64 × 100GbE, 6.4 Tb/s, 466 W typical with passive cables, 2U. |
 | HGX baseboard description | NVIDIA HGX H100 product carbon-footprint summary | 8 × 80 GB HBM3, four NVLink generation description, third-generation NVSwitch, 900 GB/s. |
+| SuperPOD storage tiers, 40 GB/s per node as a design goal | [DGX SuperPOD storage architecture](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/storage-architecture.html) and [components](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/dgx-superpod-components.html) | The Best column is a larger fabric's target. This pod's gates are the workload arithmetic, not that column. |
+| Multi-node collectives | [NVIDIA NCCL Tests](https://github.com/NVIDIA/nccl-tests) | The 32-GPU all-reduce. DCGM diagnostics do not replace this tool. |
+| Neocloud price context for the TCO model | Public list-price trackers read on 2026-10-19 | Context only. The $3.50 and $2.40 anchors in `calculators/tco/` are `ASSUMPTION`, not a quote and not a median presented as a contract. The band that day was wide, roughly $1.68–$12.29 per GPU-hour depending on the tracker, and it mixed PCIe, SXM, and marketplace asks. |
 
 ## Figures deliberately not taken from a source
 

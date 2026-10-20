@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Logical architecture of the proposed 32-GPU pod</title>
+  <desc id="desc">Four DGX H100 nodes connect to two NDR switches for collectives and to an Ethernet pair for storage. Slurm and a private inference namespace do not share a node.</desc>
+  <style>
+    text { font-family: "Segoe UI", sans-serif; fill: #1b3a4b; }
+    .h { font-size: 22px; font-weight: 600; }
+    .s { font-size: 13px; fill: #5c6b73; }
+    .b { font-size: 14px; font-weight: 600; }
+    .t { font-size: 12px; }
+  </style>
+  <rect width="960" height="600" fill="#f6f1e7"/>
+  <text class="h" x="40" y="42">Proposed pod — logical view</text>
+  <text class="s" x="40" y="66">Design only. No chassis in this drawing has a measured benchmark.</text>
+
+  <rect x="40" y="96" width="400" height="300" rx="8" fill="#fffdf8" stroke="#d9d0c1"/>
+  <text class="b" x="56" y="122">Compute — four nodes, one NVLink domain each</text>
+  <g fill="#1b3a4b">
+    <rect x="64" y="148" width="160" height="96" rx="6" fill="#1b3a4b"/>
+    <rect x="244" y="148" width="160" height="96" rx="6" fill="#1b3a4b"/>
+    <rect x="64" y="264" width="160" height="96" rx="6" fill="#1b3a4b"/>
+    <rect x="244" y="264" width="160" height="96" rx="6" fill="#1b3a4b"/>
+  </g>
+  <g fill="#f6f1e7" font-size="13" font-family="Segoe UI, sans-serif">
+    <text x="80" y="180">Node 1</text>
+    <text x="80" y="200">8 × H100 SXM</text>
+    <text x="80" y="218">640 GB HBM3</text>
+    <text x="260" y="180">Node 2</text>
+    <text x="260" y="200">NVLink 900 GB/s</text>
+    <text x="260" y="218">4 × NVSwitch</text>
+    <text x="80" y="296">Node 3</text>
+    <text x="80" y="316">Slurm or inference</text>
+    <text x="80" y="334">never both</text>
+    <text x="260" y="296">Node 4</text>
+    <text x="260" y="316">32 GPUs in the pod</text>
+    <text x="260" y="334">2,560 GB HBM3</text>
+  </g>
+
+  <rect x="480" y="96" width="440" height="140" rx="8" fill="#fffdf8" stroke="#0e6b6b"/>
+  <text class="b" x="500" y="122">NDR InfiniBand — collectives</text>
+  <rect x="500" y="144" width="180" height="68" rx="6" fill="#0e6b6b"/>
+  <rect x="710" y="144" width="180" height="68" rx="6" fill="#0e6b6b"/>
+  <g fill="#f6f1e7" font-size="13" font-family="Segoe UI, sans-serif">
+    <text x="516" y="172">QM9700 A</text>
+    <text x="516" y="192">4 links per node</text>
+    <text x="726" y="172">QM9700 B</text>
+    <text x="726" y="192">ISL lanes: unknown</text>
+  </g>
+
+  <rect x="480" y="256" width="440" height="140" rx="8" fill="#fffdf8" stroke="#8c6a3d"/>
+  <text class="b" x="500" y="282">Ethernet — storage and in-band</text>
+  <rect x="500" y="304" width="180" height="68" rx="6" fill="#8c6a3d"/>
+  <rect x="710" y="304" width="180" height="68" rx="6" fill="#8c6a3d"/>
+  <g fill="#fffdf8" font-size="13" font-family="Segoe UI, sans-serif">
+    <text x="516" y="332">SN4600C pair</text>
+    <text x="516" y="352">2 × 100GbE / node</text>
+    <text x="726" y="332">NVMe filesystem</text>
+    <text x="726" y="352">8+2, 614 TB usable</text>
+  </g>
+
+  <path d="M440 190 H480" stroke="#0e6b6b" stroke-width="3" fill="none"/>
+  <path d="M440 230 H480" stroke="#0e6b6b" stroke-width="3" fill="none"/>
+  <path d="M440 310 H480" stroke="#8c6a3d" stroke-width="3" fill="none"/>
+  <path d="M440 350 H480" stroke="#8c6a3d" stroke-width="3" fill="none"/>
+
+  <text class="t" x="40" y="440">Schedulers: Slurm for exclusive training and NCCL acceptance. Kubernetes namespace clinical-inference for private inference, default-deny egress.</text>
+  <text class="t" x="40" y="464">Out of band: two SN2201 switches to the BMC ports. Not drawn as a data path.</text>
+  <text class="t" x="40" y="500">SPEC: 900 GB/s NVLink and 400 Gb/s NDR are NVIDIA figures. DERIVED: 2,560 GB and 614 TB come from the sizing model.</text>
+  <text class="t" x="40" y="524">GATE: 350 GB/s intra-node and 35 GB/s inter-node bus bandwidth. Not shown as measured.</text>
+  <text class="s" x="40" y="568">h100-ai-factory-reference-architecture · diagrams/logical-architecture.svg</text>
+</svg>

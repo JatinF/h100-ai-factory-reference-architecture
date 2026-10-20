@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Profile A rack layout</title>
+  <desc id="desc">Two compute racks with two DGX H100 systems each, and one support rack. Profile B is not the default.</desc>
+  <style>
+    text { font-family: "Segoe UI", sans-serif; fill: #1b3a4b; }
+    .h { font-size: 22px; font-weight: 600; }
+    .s { font-size: 13px; fill: #5c6b73; }
+    .lab { font-size: 14px; font-weight: 600; }
+    .sm { font-size: 12px; }
+    .inv { fill: #f6f1e7; font-size: 13px; }
+  </style>
+  <rect width="960" height="640" fill="#f6f1e7"/>
+  <text class="h" x="40" y="42">Profile A — two DGX systems per compute rack</text>
+  <text class="s" x="40" y="66">Default layout. 20.4 kW per compute rack is derived from 2 × 10.2 kW. Path capacity is not extra IT load.</text>
+
+  <g>
+    <rect x="40" y="100" width="250" height="420" rx="6" fill="#fffdf8" stroke="#1b3a4b" stroke-width="2"/>
+    <text class="lab" x="56" y="128">Compute rack 1</text>
+    <text class="sm" x="56" y="150">20.4 kW nameplate</text>
+    <rect x="64" y="176" width="202" height="70" fill="#1b3a4b"/>
+    <text class="inv" x="80" y="206">DGX H100 · 8U</text>
+    <text class="inv" x="80" y="226">10.2 kW SPEC</text>
+    <rect x="64" y="262" width="202" height="70" fill="#1b3a4b"/>
+    <text class="inv" x="80" y="292">DGX H100 · 8U</text>
+    <text class="inv" x="80" y="312">10.2 kW SPEC</text>
+    <text class="sm" x="64" y="360">Three paths</text>
+    <text class="sm" x="64" y="380">Each path ≥ 10.2 kW</text>
+    <text class="sm" x="64" y="400">Feeds two of six PSUs</text>
+    <text class="sm" x="64" y="432">Servers 260.9 kg</text>
+    <text class="sm" x="64" y="452">before cabinet and PDUs</text>
+    <text class="sm" x="64" y="484">Depth must clear 897 mm</text>
+    <text class="sm" x="64" y="504">plus bend radius</text>
+  </g>
+
+  <g>
+    <rect x="330" y="100" width="250" height="420" rx="6" fill="#fffdf8" stroke="#1b3a4b" stroke-width="2"/>
+    <text class="lab" x="346" y="128">Compute rack 2</text>
+    <text class="sm" x="346" y="150">Same as rack 1</text>
+    <rect x="354" y="176" width="202" height="70" fill="#1b3a4b"/>
+    <text class="inv" x="370" y="206">DGX H100 · 8U</text>
+    <text class="inv" x="370" y="226">Nodes 3</text>
+    <rect x="354" y="262" width="202" height="70" fill="#1b3a4b"/>
+    <text class="inv" x="370" y="292">DGX H100 · 8U</text>
+    <text class="inv" x="370" y="312">Nodes 4</text>
+    <text class="sm" x="354" y="360">Four supplies required</text>
+    <text class="sm" x="354" y="380">for full performance</text>
+    <text class="sm" x="354" y="412">Do not depopulate PSUs</text>
+    <text class="sm" x="354" y="432">Same manufacturer in</text>
+    <text class="sm" x="354" y="452">each chassis</text>
+  </g>
+
+  <g>
+    <rect x="620" y="100" width="300" height="420" rx="6" fill="#fffdf8" stroke="#8c6a3d" stroke-width="2"/>
+    <text class="lab" x="636" y="128">Support rack</text>
+    <text class="sm" x="636" y="150">2N feeds, each ≥ 10.69 kW</text>
+    <rect x="644" y="172" width="252" height="36" fill="#0e6b6b"/>
+    <text class="inv" x="656" y="195">2 × QM9700</text>
+    <rect x="644" y="216" width="252" height="36" fill="#8c6a3d"/>
+    <text class="inv" x="656" y="239">2 × SN4600C · 2 × SN2201</text>
+    <rect x="644" y="260" width="252" height="36" fill="#5c6b73"/>
+    <text class="inv" x="656" y="283">3 × Slurm servers</text>
+    <rect x="644" y="304" width="252" height="52" fill="#1b3a4b"/>
+    <text class="inv" x="656" y="326">NVMe enclosure</text>
+    <text class="inv" x="656" y="346">2.70 kW is an assumption</text>
+    <text class="sm" x="644" y="386">Storage nameplate replaces</text>
+    <text class="sm" x="644" y="406">2.70 kW before build.</text>
+    <text class="sm" x="644" y="438">Pod planning load 51.49 kW</text>
+    <text class="sm" x="644" y="458">includes this rack.</text>
+    <text class="sm" x="644" y="490">Cooling plan 190,704 BTU/h</text>
+  </g>
+
+  <text class="s" x="40" y="560">Profile B puts all four systems in one 40.8 kW rack and is allowed only after facilities signs the power and cooling gates.</text>
+  <text class="s" x="40" y="584">10.2 kW, 8U, and 130.45 kg are DGX H100 specifications. They are not a Supermicro measurement.</text>
+  <text class="s" x="40" y="616">h100-ai-factory-reference-architecture · diagrams/physical-rack-layout.svg</text>
+</svg>

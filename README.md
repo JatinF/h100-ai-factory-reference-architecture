@@ -4,6 +4,8 @@ Proposed reference design for a four-node NVIDIA DGX H100 pod: 32 H100 SXM GPUs,
 
 This is a design and an acceptance plan. It is not a record of an installed system. Manufacturer specifications, design assumptions, derived arithmetic, acceptance gates, and measured results are different kinds of evidence. The results ledger ships empty of production measurements.
 
+No benchmark in this repository was measured on a Supermicro server, on a DGX H100, or on any other chassis. DGX figures are cited specifications. They are not Supermicro results. The distinction is written out in [`docs/tested-versus-proposed.md`](docs/tested-versus-proposed.md). The customer sign-off template is **NO-GO** until measured evidence from the chassis that will be operated is attached.
+
 | | |
 | --- | --- |
 | Nodes | 4 × DGX H100 |
@@ -82,19 +84,29 @@ The full arithmetic is in [`docs/storage.md`](docs/storage.md) and [`calc/size_f
 
 | Path | Contents |
 | --- | --- |
-| [`docs/architecture.md`](docs/architecture.md) | Pod scope, networks, and rack split |
-| [`docs/compute-and-nvlink.md`](docs/compute-and-nvlink.md) | Node specification and intra-node fabric |
-| [`docs/infiniband-fabric.md`](docs/infiniband-fabric.md) | NDR fabric, switch choice, and cabling |
-| [`docs/storage.md`](docs/storage.md) | Capacity and bandwidth from the workloads |
-| [`docs/power-cooling-facility.md`](docs/power-cooling-facility.md) | Electrical paths, heat, airflow, weight, redundancy |
-| [`docs/slurm-and-operations.md`](docs/slurm-and-operations.md) | Scheduler, partitions, and health prologue |
-| [`docs/acceptance-plan.md`](docs/acceptance-plan.md) | NCCL, Slurm, GPU, and storage gates |
-| [`docs/fault-injection.md`](docs/fault-injection.md) | Safe fault cases and what must happen |
-| [`docs/handoff.md`](docs/handoff.md) | Operational acceptance criteria |
-| [`docs/bom.md`](docs/bom.md) | Bill of materials and open part confirmations |
-| [`docs/deviations.md`](docs/deviations.md) | Where this reference differs from BasePOD |
-| [`docs/sources.md`](docs/sources.md) | Cited manufacturer documents |
-| [`acceptance/`](acceptance/) | Scripts and example Slurm configuration |
+| [`docs/architecture-overview.md`](docs/architecture-overview.md) | One-page scope and where each decision lives |
+| [`docs/architecture-decisions/`](docs/architecture-decisions/) | Why 32 GPUs, why this fabric, why this storage gate |
+| [`docs/tested-versus-proposed.md`](docs/tested-versus-proposed.md) | Measured versus modeled, DGX specifications versus a substitute chassis |
+| [`docs/customer-requirements.md`](docs/customer-requirements.md) | Requirements and the evidence class of each answer |
+| [`docs/hardware-bom.md`](docs/hardware-bom.md) | Nodes, optics, switches, racks, warranties |
+| [`docs/network-topology.md`](docs/network-topology.md) | NVLink, NDR, RDMA, NCCL, oversubscription |
+| [`docs/storage-design.md`](docs/storage-design.md) | Gates, and why 40 GB/s per node is a different design |
+| [`docs/power-and-cooling.md`](docs/power-and-cooling.md) | Rack kW, redundant paths, heat, airflow |
+| [`docs/security-and-compliance.md`](docs/security-and-compliance.md) | PHI boundaries, private inference, audit, access |
+| [`docs/healthcare-workload.md`](docs/healthcare-workload.md) | Clinical inference and synthetic imaging |
+| [`docs/production-handoff.md`](docs/production-handoff.md) | Pointer to the operator checklist and the NO-GO template |
+| [`diagrams/`](diagrams/) | Logical, rack, and fabric drawings |
+| [`configurations/`](configurations/) | Slurm pointers, Kubernetes inference, Grafana template |
+| [`benchmarks/`](benchmarks/) | Procedures and an empty measurement register |
+| [`acceptance/acceptance-matrix.md`](acceptance/acceptance-matrix.md) | Pass/fail matrix, all rows not yet executed |
+| [`acceptance/signoff-template.md`](acceptance/signoff-template.md) | Customer GO / NO-GO page. Published state is NO-GO |
+| [`calculators/`](calculators/) | Sizing pointers, rack power, three-year cost model |
+| [`runbooks/`](runbooks/) | Commissioning, failures, rollback, escalation |
+| [`presentation/executive-briefing.pptx`](presentation/executive-briefing.pptx) | Customer briefing. Modeled dollars match `calculators/tco/` |
+| [`references/vendor-documentation.md`](references/vendor-documentation.md) | Cited NVIDIA documents |
+| [`docs/architecture.md`](docs/architecture.md) | Longer pod narrative |
+| [`docs/sources.md`](docs/sources.md) | Source table and figures this design refuses to copy |
+| [`acceptance/`](acceptance/) | Scripts that refuse to invent a result |
 | [`results/`](results/) | Ledger schema. No production measurements are stored here |
 
 ## Reproduce the worksheet
@@ -111,6 +123,8 @@ On Windows PowerShell, run the unittest modules from their own directories:
 python calc\size_factory.py
 Set-Location calc; python -m unittest test_sizing.py
 Set-Location ..\acceptance\nccl; python -m unittest test_parse_nccl.py
+Set-Location ..\..\calculators\tco; python -m unittest test_tco.py
+Set-Location ..\..\benchmarks\synthetic-imaging; python -m unittest test_phantom.py
 ```
 
 The acceptance shell scripts are for the Linux cluster under test. They refuse to invent a result when the cluster tools are absent.
@@ -124,6 +138,25 @@ The acceptance shell scripts are for the Linux cluster under test. They refuse t
 5. IOR with `O_DIRECT`: at least 48.0 GB/s read and 37.8 GB/s write.
 6. The fault cases in [`docs/fault-injection.md`](docs/fault-injection.md).
 7. Signed handoff against [`docs/handoff.md`](docs/handoff.md), with raw logs stored as `MEASURED` records.
+
+## Cost model
+
+[`calculators/tco/compare.html`](calculators/tco/compare.html) compares three-year cash for this pod with a neocloud. Prices are modeled assumptions dated 2026-10-19, not quotes. With the placeholder capital cost and a $3.50 per GPU-hour on-demand anchor, the neocloud's cash is lower. The page says that. A private-inference requirement can make the cloud ineligible even when its cash is lower. Regenerate the page with `python calculators/tco/tco_model.py --html calculators/tco/compare.html --report calculators/tco/tco_report.md` after changing an assumption.
+
+## Pre-push checklist
+
+- [x] README explains architecture, scope, assumptions, and trade-offs
+- [x] Published specifications cite NVIDIA documentation
+- [x] DGX reference specifications are not presented as measured Supermicro results
+- [x] Network, storage, power, and cooling calculations are included
+- [x] BOM and three-year TCO assumptions are documented
+- [x] NCCL, DCGM, storage, and fault-injection acceptance plans are included
+- [x] Security examples contain no PHI, passwords, secrets, or internal configurations
+- [x] Measured, simulated, modeled, and not-yet-executed tests are distinguished
+- [x] Diagrams are standalone SVG, commands name their confirmation gates, and document links are relative
+- [x] License, architecture decisions, and production handoff are included
+
+The measurement register is empty. Checking the list above does not mean a gate has been run.
 
 ## License
 

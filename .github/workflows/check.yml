@@ -23,3 +23,14 @@ jobs:
         run: python -m unittest test_parse_ior.py
       - name: Worksheet matches the model
         run: python calc/size_factory.py --report /tmp/sizing_report.md --json /tmp/sizing_report.json && diff -u calc/sizing_report.json /tmp/sizing_report.json
+      - name: Rack power matches the model
+        working-directory: calculators/rack-power
+        run: python -m unittest test_rack_power.py
+      - name: TCO model matches the published page
+        working-directory: calculators/tco
+        run: python -m unittest test_tco.py
+      - name: Synthetic phantom has no patient fields
+        working-directory: benchmarks/synthetic-imaging
+        run: python -m unittest test_phantom.py
+      - name: Shell scripts parse
+        run: bash -n acceptance/nccl/run_nccl_suite.sh acceptance/storage/ior_acceptance.sh acceptance/health/gpu_health_check.sh acceptance/fault/inject_slurm_drain.sh benchmarks/storage/fio_checkpoint.sh

@@ -3,5 +3,7 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 results/runs/
+benchmarks/workload-results/runs/
 *.log
 .env
+node_modules/

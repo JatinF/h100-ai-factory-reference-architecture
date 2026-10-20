@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modeled three-year comparison — 32-GPU H100 reference</title>
+  <style>
+    :root {
+      --ink: #1b3a4b;
+      --muted: #5c6b73;
+      --cream: #f6f1e7;
+      --card: #fffdf8;
+      --line: #d9d0c1;
+      --accent: #0e6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 17px/1.45 Georgia, "Iowan Old Style", serif;
+    }
+    header, main { max-width: 920px; margin: 0 auto; padding: 28px 20px; }
+    .banner {
+      background: var(--ink);
+      color: #f6f1e7;
+      margin: 0;
+      padding: 14px 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font: 600 13px/1.4 "Segoe UI", sans-serif;
+    }
+    h1 { font-size: 32px; font-weight: 500; margin: 0 0 8px; }
+    h2 { font-size: 20px; font-weight: 500; margin: 28px 0 8px; }
+    p { margin: 0 0 12px; }
+    .context { color: var(--muted); font-size: 15px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
+    .figure { font: 600 28px/1.2 "Segoe UI", sans-serif; margin: 0; }
+    label { display: block; margin: 12px 0; font: 14px/1.3 "Segoe UI", sans-serif; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .check { font-size: 16px; }
+    #verdict {
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      background: var(--card);
+    }
+    footer { max-width: 920px; margin: 0 auto 40px; padding: 0 20px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <p class="banner">Modeled — not a quote, not a measurement. Anchors dated 2026-10-19.</p>
+  <header>
+    <h1>On-premises pod and a GPU neocloud</h1>
+    <p>Three-year cash for the proposed 32-GPU H100 reference. Capital cost, power, and cloud rates are assumptions. The 51,490 W planning load is derived by the sizing model.</p>
+    <p class="context">On 2026-10-19, public H100 on-demand trackers spanned roughly $1.68–$12.29 per GPU-hour, with medians cited near $3.49–$3.56. Hyperscaler on-demand examples the same day included higher list rates. This model anchors on-demand at $3.50 and reserved capacity at $2.40. Both anchors are ASSUMPTION values inside or below that public band, not quotes.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <article class="card">
+        <h3>On-premises cash</h3>
+        <p class="figure" id="onprem">$2,891,764.77</p>
+        <p id="power-line">Power, support, and staff sit on top of capital cost. Depreciation is not added again.</p>
+      </article>
+      <article class="card">
+        <h3>Neocloud on-demand cash</h3>
+        <p class="figure" id="cloud">$2,069,152.00</p>
+        <p id="reserved-line">Reserved anchor: $1,421,612.80.</p>
+      </article>
+    </div>
+    <h2>What moves the result</h2>
+    <label>Utilization <output id="u-out"></output>
+      <input id="u" type="range" min="0.10" max="1" step="0.01" value="0.7">
+    </label>
+    <label>On-demand rate, USD per GPU-hour <output id="r-out"></output>
+      <input id="r" type="range" min="1" max="12" step="0.05" value="3.5">
+    </label>
+    <label>Electricity, USD per kWh <output id="k-out"></output>
+      <input id="k" type="range" min="0.05" max="0.30" step="0.01" value="0.12">
+    </label>
+    <label>Capital-cost multiplier <output id="c-out"></output>
+      <input id="c" type="range" min="0.60" max="1.60" step="0.05" value="1">
+    </label>
+    <label>PUE <output id="p-out"></output>
+      <input id="p" type="range" min="1.10" max="1.80" step="0.05" value="1.3">
+    </label>
+    <label class="check"><input id="phi" type="checkbox"> Clinical data must stay on premises</label>
+    <p id="cross">Crossover at the base case: $4.90 per GPU-hour.</p>
+    <p id="verdict"></p>
+  </main>
+  <footer>
+    Measured results published with this page: 0.
+    Support is 8% of capital cost per year.
+    Staff is $150,000.00 per year.
+    Egress is 50 TB once plus
+    20 TB per year at
+    $0.08/GB.
+    Formula source: calculators/tco/tco_model.py.
+  </footer>
+  <script id="defaults" type="application/json">
+{
+  "label": "MODELED",
+  "price_as_of": "2026-10-19",
+  "price_context": "On 2026-10-19, public H100 on-demand trackers spanned roughly $1.68\u2013$12.29 per GPU-hour, with medians cited near $3.49\u2013$3.56. Hyperscaler on-demand examples the same day included higher list rates. This model anchors on-demand at $3.50 and reserved capacity at $2.40. Both anchors are ASSUMPTION values inside or below that public band, not quotes.",
+  "pod_epp_W": 51490,
+  "gpus": 32,
+  "measured_results": 0,
+  "system_usd": 350000,
+  "network_storage_rack_usd": 450000,
+  "nodes": 4,
+  "capex_base_usd": 1850000,
+  "pue": 1.3,
+  "usd_per_kwh": 0.12,
+  "utilization": 0.7,
+  "support_fraction": 0.08,
+  "staff_usd_per_year": 150000,
+  "cloud_ondemand_usd_per_gpu_h": 3.5,
+  "cloud_reserved_usd_per_gpu_h": 2.4,
+  "egress_usd_per_GB": 0.08,
+  "initial_dataset_TB": 50,
+  "annual_incremental_TB": 20,
+  "years": 3,
+  "hours_per_year": 8760,
+  "onprem_cash_3yr_usd": 2891764.76624,
+  "cloud_ondemand_cash_3yr_usd": 2069152.0,
+  "cloud_reserved_cash_3yr_usd": 1421612.8,
+  "crossover_usd_per_gpu_h": 4.897404269678191,
+  "annual_power_usd": 49254.922080000004
+}
+  </script>
+  <script>
+    const defaults = JSON.parse(document.getElementById("defaults").textContent);
+    const money = (n) => n.toLocaleString("en-US", {style: "currency", currency: "USD"});
+    function evaluate() {
+      const u = Number(document.getElementById("u").value);
+      const rate = Number(document.getElementById("r").value);
+      const kwh = Number(document.getElementById("k").value);
+      const mult = Number(document.getElementById("c").value);
+      const pue = Number(document.getElementById("p").value);
+      const phi = document.getElementById("phi").checked;
+      const capex = defaults.capex_base_usd * mult;
+      const annualPower = (defaults.pod_epp_W / 1000) * pue * defaults.hours_per_year * u * kwh;
+      const annualSupport = defaults.support_fraction * capex;
+      const annualOpex = annualPower + annualSupport + defaults.staff_usd_per_year;
+      const onprem = capex + annualOpex * defaults.years;
+      const gpuHours = defaults.gpus * defaults.hours_per_year * u * defaults.years;
+      const egress = defaults.initial_dataset_TB * 1000 * defaults.egress_usd_per_GB
+        + defaults.annual_incremental_TB * 1000 * defaults.egress_usd_per_GB * defaults.years;
+      const cloud = gpuHours * rate + egress;
+      const reserved = gpuHours * defaults.cloud_reserved_usd_per_gpu_h + egress;
+      const crossover = (onprem - egress) / gpuHours;
+      document.getElementById("u-out").textContent = Math.round(u * 100) + "%";
+      document.getElementById("r-out").textContent = "$" + rate.toFixed(2);
+      document.getElementById("k-out").textContent = "$" + kwh.toFixed(2);
+      document.getElementById("c-out").textContent = mult.toFixed(2) + "×";
+      document.getElementById("p-out").textContent = pue.toFixed(2);
+      document.getElementById("onprem").textContent = money(onprem);
+      document.getElementById("cloud").textContent = money(cloud);
+      document.getElementById("reserved-line").textContent = "Reserved anchor at $"
+        + defaults.cloud_reserved_usd_per_gpu_h.toFixed(2) + "/GPU-h: " + money(reserved) + ".";
+      document.getElementById("power-line").textContent = "Annual power at these settings: "
+        + money(annualPower) + ". Capital cost in this case: " + money(capex) + ".";
+      document.getElementById("cross").textContent = "Crossover at these settings: $"
+        + crossover.toFixed(2) + " per GPU-hour.";
+      const verdict = document.getElementById("verdict");
+      if (phi) {
+        verdict.textContent = "Cloud is not eligible. Private clinical inference keeps data on premises. The cash figures remain visible so that requirement has a price.";
+      } else if (onprem < cloud) {
+        verdict.textContent = "At this rate, three-year cash favors the on-premises pod. Still a model, not a quote.";
+      } else {
+        verdict.textContent = "At this rate, three-year cash favors the neocloud anchor. A private-inference requirement overrides the cheaper cash result.";
+      }
+    }
+    for (const id of ["u", "r", "k", "c", "p", "phi"]) {
+      document.getElementById(id).addEventListener("input", evaluate);
+    }
+    evaluate();
+  </script>
+</body>
+</html>

@@ -109,6 +109,15 @@ Both the 20 W and the 1,600 W are `ASSUMPTION`. Before construction, this 2.70 k
 
 Each DGX system has 30.72 TB of RAID 0 NVMe (`DERIVED` from 8 × 3.84 TB `SPEC`). The pod has 122.88 TB of that scratch. It is useful for staging a single checkpoint or for dataloader shuffle files. It is not redundant, and it is not counted in the 614.40 TB usable figure.
 
+## SuperPOD 40 GB/s per node is a different design
+
+NVIDIA's DGX H100 SuperPOD storage architecture, read on 2026-10-19, lists a Best-tier single-node target of 40 GB/s read and 20 GB/s write, and it says storage-fabric I/O per node must exceed 40 GB/s. The same documents describe Good / Better / Best single-node reads of 4 / 8 / 40 GB/s. Sources:
+
+- [Storage architecture](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/storage-architecture.html)
+- [SuperPOD components](https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-h100/latest/dgx-superpod-components.html)
+
+That 40 GB/s figure is a SuperPOD-scale design goal for a storage InfiniBand fabric. It is not a measured result, and it is not a guaranteed result for this four-node Ethernet-attached pod. Four nodes at 40 GB/s would be 160 GB/s of read, above this pod's 100 GB/s compute-side line rate. This pod's gates stay 48.0 GB/s aggregate read and 37.8 GB/s aggregate write, about 12 GB/s per node of read, between the SuperPOD Better and Best columns. ADR-004 records the choice. A one-node `fio` run is not compared with 40 GB/s.
+
 ## Gates the filesystem must meet
 
 | Check | Gate | Class |

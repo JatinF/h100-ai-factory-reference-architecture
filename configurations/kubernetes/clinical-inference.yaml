@@ -1,0 +1,98 @@
+# Example isolation shape for private inference.
+# Image registry.example.invalid is a reserved name. It will not resolve.
+# This file contains no pull secret, no token, and no patient data.
+# The GPU request is 1 so the example is obviously not a sized clinical model.
+# Set nvidia.com/gpu from the model card at deploy time.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: clinical-inference
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    purpose: h100-refarch-example
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: clinical-inference
+  namespace: clinical-inference
+automountServiceAccountToken: false
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: clinical-inference
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-inference-ingress-in-namespace
+  namespace: clinical-inference
+spec:
+  podSelector:
+    matchLabels:
+      app: clinical-inference
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clinical-inference
+  namespace: clinical-inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clinical-inference
+  template:
+    metadata:
+      labels:
+        app: clinical-inference
+    spec:
+      serviceAccountName: clinical-inference
+      automountServiceAccountToken: false
+      containers:
+        - name: inference
+          image: registry.example.invalid/inference:unreleased
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: "1"
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

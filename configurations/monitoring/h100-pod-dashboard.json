@@ -1,0 +1,109 @@
+{
+  "uid": "h100-refarch-template",
+  "title": "H100 pod template — no sample data",
+  "description": "Queries only. This dashboard ships with no measured samples and no fabricated time series. Wire it to a Prometheus that scrapes DCGM and a fabric exporter on the acceptance pod. Until that scrape exists, every panel is empty.",
+  "tags": ["h100-refarch", "template"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "type": "datasource",
+        "query": "prometheus",
+        "label": "Prometheus"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "GPU utilization",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "refId": "A", "expr": "DCGM_FI_DEV_GPU_UTIL", "legendFormat": "{{Hostname}} gpu {{gpu}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Framebuffer used",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "refId": "A", "expr": "DCGM_FI_DEV_FB_USED", "legendFormat": "{{Hostname}} gpu {{gpu}}" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "GPU temperature",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "refId": "A", "expr": "DCGM_FI_DEV_GPU_TEMP", "legendFormat": "{{Hostname}} gpu {{gpu}}" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "GPU power",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "refId": "A", "expr": "DCGM_FI_DEV_POWER_USAGE", "legendFormat": "{{Hostname}} gpu {{gpu}}" }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Xid errors",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "targets": [
+        { "refId": "A", "expr": "DCGM_FI_DEV_XID_ERRORS", "legendFormat": "{{Hostname}} gpu {{gpu}}" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "InfiniBand port transmit",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Standard node-exporter InfiniBand counter. Empty until the exporter is scraped. This panel is fabric health, not an NCCL bus-bandwidth result.",
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(node_infiniband_port_data_transmitted_bytes_total[2m])",
+          "legendFormat": "{{device}} {{port}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "NCCL bus bandwidth, when exported",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 24 },
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Placeholder metric h100_refarch_nccl_busbw_GBps. The acceptance parser does not export it yet. Do not paste a fixture number here. Latency and throughput gates stay in the NCCL log, not in this JSON.",
+      "targets": [
+        { "refId": "A", "expr": "h100_refarch_nccl_busbw_GBps", "legendFormat": "{{gate}}" }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Measured series in this file",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 24 },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [
+        { "refId": "A", "expr": "vector(0)", "legendFormat": "sample rows shipped" }
+      ]
+    }
+  ]
+}
