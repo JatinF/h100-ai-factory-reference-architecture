@@ -2,7 +2,7 @@
 
 This chapter is an architecture for private clinical inference and for training on data the site is allowed to use. It is not a HIPAA compliance determination, not a certification, and not a description of any hospital network. Examples use reserved names. They contain no patient records, passwords, tokens, or real addresses.
 
-The workload profile is [healthcare-workload.md](healthcare-workload.md). The Kubernetes shape is [../configurations/kubernetes/](../configurations/kubernetes/).
+The workload profile is [healthcare-workload.md](healthcare-workload.md). The threat model and supply-chain controls are in [threat-model.md](threat-model.md). The Kubernetes shape is [../configurations/kubernetes/](../configurations/kubernetes/).
 
 ## Zones
 

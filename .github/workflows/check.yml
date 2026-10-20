@@ -32,5 +32,10 @@ jobs:
       - name: Synthetic phantom has no patient fields
         working-directory: benchmarks/synthetic-imaging
         run: python -m unittest test_phantom.py
+      - name: GO / NO-GO report matches empty evidence
+        run: python acceptance/go_nogo.py --report /tmp/go-nogo-report.md && diff -u acceptance/go-nogo-report.md /tmp/go-nogo-report.md
+      - name: GO / NO-GO unit tests
+        working-directory: acceptance
+        run: python -m unittest test_go_nogo.py
       - name: Shell scripts parse
         run: bash -n acceptance/nccl/run_nccl_suite.sh acceptance/storage/ior_acceptance.sh acceptance/health/gpu_health_check.sh acceptance/fault/inject_slurm_drain.sh benchmarks/storage/fio_checkpoint.sh

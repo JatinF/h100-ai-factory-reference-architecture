@@ -1,0 +1,50 @@
+{
+  "title": "Acceptance evidence records",
+  "description": "Optional file evidence.json uses this shape. The published repository does not include evidence.json. Absent file means zero measured passes.",
+  "type": "object",
+  "required": ["records"],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "evidence_class",
+          "result",
+          "vendor",
+          "chassis",
+          "serials",
+          "operator",
+          "software_manifest",
+          "started_at",
+          "log"
+        ],
+        "properties": {
+          "test_id": {
+            "enum": [
+              "gpu-health",
+              "nvlink-pcie",
+              "nccl-multinode",
+              "gpu-stress",
+              "storage",
+              "scheduling",
+              "fault-tolerance",
+              "security",
+              "handoff"
+            ]
+          },
+          "evidence_class": { "const": "MEASURED" },
+          "result": { "enum": ["pass", "fail"] },
+          "vendor": { "type": "string" },
+          "chassis": { "type": "string" },
+          "serials": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "operator": { "type": "string" },
+          "software_manifest": { "type": "string" },
+          "started_at": { "type": "string" },
+          "log": { "type": "string" }
+        }
+      }
+    }
+  }
+}

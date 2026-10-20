@@ -15,6 +15,9 @@ They do not ship results. A run on the pod is stored under `results/runs/` by th
 | `storage/ior_acceptance.sh` | `O_DIRECT` IOR against the JSON gates |
 | `fault/` | Drain and rank-loss cases. Require `CONFIRM_FAULT_INJECTION=yes` |
 | `handoff/firmware_manifest.template.csv` | Blank manifest |
+| `go_nogo.py` | Writes `go-nogo-report.md` from filed evidence. The published decision is NO-GO. |
+| `acceptance-matrix.md` | The nine acceptance rows, all not yet executed |
+| `signoff-template.md` | Customer page. GO is unchecked. |
 
 From this directory's parent, the parser unit test is:
 

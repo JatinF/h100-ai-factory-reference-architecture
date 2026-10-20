@@ -93,6 +93,8 @@ The full arithmetic is in [`docs/storage.md`](docs/storage.md) and [`calc/size_f
 | [`docs/storage-design.md`](docs/storage-design.md) | Gates, and why 40 GB/s per node is a different design |
 | [`docs/power-and-cooling.md`](docs/power-and-cooling.md) | Rack kW, redundant paths, heat, airflow |
 | [`docs/security-and-compliance.md`](docs/security-and-compliance.md) | PHI boundaries, private inference, audit, access |
+| [`docs/threat-model.md`](docs/threat-model.md) | Threat model and supply-chain controls |
+| [`acceptance/go-nogo-report.md`](acceptance/go-nogo-report.md) | Automated decision. Regenerated from filed evidence. |
 | [`docs/healthcare-workload.md`](docs/healthcare-workload.md) | Clinical inference and synthetic imaging |
 | [`docs/production-handoff.md`](docs/production-handoff.md) | Pointer to the operator checklist and the NO-GO template |
 | [`diagrams/`](diagrams/) | Logical, rack, and fabric drawings |
@@ -143,20 +145,20 @@ The acceptance shell scripts are for the Linux cluster under test. They refuse t
 
 [`calculators/tco/compare.html`](calculators/tco/compare.html) compares three-year cash for this pod with a neocloud. Prices are modeled assumptions dated 2026-10-19, not quotes. With the placeholder capital cost and a $3.50 per GPU-hour on-demand anchor, the neocloud's cash is lower. The page says that. A private-inference requirement can make the cloud ineligible even when its cash is lower. Regenerate the page with `python calculators/tco/tco_model.py --html calculators/tco/compare.html --report calculators/tco/tco_report.md` after changing an assumption.
 
-## Pre-push checklist
+## Publication checklist
 
-- [x] README explains architecture, scope, assumptions, and trade-offs
-- [x] Published specifications cite NVIDIA documentation
-- [x] DGX reference specifications are not presented as measured Supermicro results
-- [x] Network, storage, power, and cooling calculations are included
-- [x] BOM and three-year TCO assumptions are documented
-- [x] NCCL, DCGM, storage, and fault-injection acceptance plans are included
-- [x] Security examples contain no PHI, passwords, secrets, or internal configurations
-- [x] Measured, simulated, modeled, and not-yet-executed tests are distinguished
-- [x] Diagrams are standalone SVG, commands name their confirmation gates, and document links are relative
-- [x] License, architecture decisions, and production handoff are included
+- [x] Reference architecture and assumptions documented
+- [x] Physical and logical network diagrams completed
+- [x] Hardware BOM and power/cooling calculations reviewed
+- [x] NCCL, DCGM and storage acceptance tests defined
+- [x] Security threat model and supply-chain controls included
+- [x] Automated GO / NO-GO report implemented
+- [x] Failure-injection and recovery runbooks documented
+- [x] Slurm/Kubernetes integration and monitoring examples included
+- [x] Three-year TCO model and design alternatives documented
+- [x] README, license, example results and technical references finalized
 
-The measurement register is empty. Checking the list above does not mean a gate has been run.
+The automated report's decision is **NO-GO**. Example results under `acceptance/nccl/fixtures/`, `acceptance/storage/fixtures/`, and `results/ledger.example.json` are parser fixtures. They are not measured runs. DGX specifications remain specifications, including where a Supermicro chassis is under discussion.
 
 ## License
 
