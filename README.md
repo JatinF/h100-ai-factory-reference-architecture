@@ -34,39 +34,7 @@ Details and the rules for recording a future measurement are in [`docs/evidence-
 
 ## Architecture
 
-```mermaid
-flowchart TB
-  subgraph computeRack [Two compute racks, two DGX H100 each]
-    N1[Node 1<br/>8x H100 + NVSwitch]
-    N2[Node 2]
-    N3[Node 3]
-    N4[Node 4]
-  end
-  QM1[QM9700 A<br/>NDR 400 Gb/s]
-  QM2[QM9700 B<br/>NDR 400 Gb/s]
-  ETH[SN4600C pair<br/>100 GbE storage and in-band]
-  OOB[SN2201 pair<br/>1 GbE BMC]
-  FS[HA NVMe filesystem<br/>8+2 erasure coding]
-  SLURM[Slurm controllers]
-
-  N1 --> QM1
-  N1 --> QM2
-  N2 --> QM1
-  N2 --> QM2
-  N3 --> QM1
-  N3 --> QM2
-  N4 --> QM1
-  N4 --> QM2
-  QM1 --- QM2
-  N1 --> ETH
-  N2 --> ETH
-  N3 --> ETH
-  N4 --> ETH
-  ETH --> FS
-  N1 --> OOB
-  SLURM --> ETH
-  SLURM --> OOB
-```
+![Proposed 32-GPU H100 pod: two QM9700 InfiniBand switches, four DGX H100 nodes, the SN4600C storage and SN2201 BMC networks, the NVMe filesystem and Slurm controllers.](docs/diagrams/sketch-architecture.svg)
 
 Each node keeps its eight GPUs on the HGX NVLink domain. The eight ConnectX-7 compute ports on a node split across the two InfiniBand switches, following the DGX BasePOD cabling pattern. Storage and in-band management use a separate Ethernet pair so a checkpoint write does not share a congestion domain with NCCL.
 
