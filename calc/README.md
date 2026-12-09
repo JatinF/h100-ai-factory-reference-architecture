@@ -1,6 +1,6 @@
 # Sizing model
 
-`size_factory.py` is the only place where acceptance thresholds and facility totals are calculated. `sizing_report.md` and `sizing_report.json` are committed so the documents stay readable without running Python.
+`size_factory.py` is the only place where acceptance thresholds and facility totals are calculated. `sizing_report.md` and `sizing_report.json` are generated from it and committed so the documents stay readable without running Python.
 
 ```bash
 python size_factory.py
