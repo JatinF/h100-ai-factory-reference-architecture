@@ -38,10 +38,10 @@
     <text class="sm" x="346" y="150">Same as rack 1</text>
     <rect x="354" y="176" width="202" height="70" fill="#1b3a4b"/>
     <text class="inv" x="370" y="206">DGX H100 · 8U</text>
-    <text class="inv" x="370" y="226">Nodes 3</text>
+    <text class="inv" x="370" y="226">Node 3 · 10.2 kW</text>
     <rect x="354" y="262" width="202" height="70" fill="#1b3a4b"/>
     <text class="inv" x="370" y="292">DGX H100 · 8U</text>
-    <text class="inv" x="370" y="312">Nodes 4</text>
+    <text class="inv" x="370" y="312">Node 4 · 10.2 kW</text>
     <text class="sm" x="354" y="360">Four supplies required</text>
     <text class="sm" x="354" y="380">for full performance</text>
     <text class="sm" x="354" y="412">Do not depopulate PSUs</text>

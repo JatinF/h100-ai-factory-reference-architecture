@@ -28,8 +28,8 @@
   </g>
 
   <g fill="none" stroke="#0e6b6b" stroke-width="2">
-    <path d="M198 140 H360"/>
     <path d="M198 160 H360"/>
+    <path d="M198 172 H360"/>
     <path d="M198 230 H360"/>
     <path d="M198 250 H360"/>
     <path d="M198 320 H360"/>
@@ -38,10 +38,10 @@
     <path d="M198 430 H360"/>
   </g>
   <g fill="none" stroke="#1b3a4b" stroke-width="2">
-    <path d="M198 148 C 280 148, 300 188, 560 188"/>
-    <path d="M198 238 C 280 238, 300 208, 560 208"/>
-    <path d="M198 328 C 300 328, 340 228, 560 228"/>
-    <path d="M198 418 C 300 418, 340 248, 560 248"/>
+    <path d="M198 134 H600 V150"/>
+    <path d="M198 220 H262 V120 H640 V150"/>
+    <path d="M198 354 H262 V480 H640 V450"/>
+    <path d="M198 444 H300 V466 H600 V450"/>
   </g>
 
   <rect x="360" y="150" width="160" height="300" rx="6" fill="#0e6b6b"/>
@@ -59,9 +59,8 @@
   <text class="inv" x="576" y="352">4 links / node</text>
 
   <path d="M520 300 H560" stroke="#8c6a3d" stroke-width="4"/>
-  <text class="sm" x="500" y="490">8 × ISL DAC</text>
-  <text class="sm" x="470" y="510">980-9IA0J-00N002</text>
-  <text class="sm" x="470" y="530">lane count unknown</text>
+  <text class="sm" x="376" y="506">8 × ISL DAC between A and B · 980-9IA0J-00N002</text>
+  <text class="sm" x="376" y="526">lane count unknown</text>
 
   <rect x="760" y="150" width="160" height="140" rx="6" fill="#fffdf8" stroke="#8c6a3d" stroke-width="2"/>
   <text class="sm" x="776" y="180">Not on this fabric</text>
