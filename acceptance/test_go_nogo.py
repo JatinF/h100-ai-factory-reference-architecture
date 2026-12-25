@@ -8,12 +8,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from go_nogo import REQUIRED_TESTS, evaluate, load_records, render_markdown  # noqa: E402
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def _record(test_id: str, log: str, **overrides: object) -> dict:
-    record = {
+    record: dict[str, object] = {
         "test_id": test_id,
         "evidence_class": "MEASURED",
         "result": "pass",

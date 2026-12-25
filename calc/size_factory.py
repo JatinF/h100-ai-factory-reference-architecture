@@ -17,7 +17,6 @@ import json
 import math
 from pathlib import Path
 
-
 # --- SPEC: NVIDIA H100 SXM product specifications ---
 # https://www.nvidia.com/en-us/data-center/h100/
 SPEC_H100_HBM3_GB = 80

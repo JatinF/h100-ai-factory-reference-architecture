@@ -12,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from tco_model import build_tco, render_compare_html  # noqa: E402
 
-
 HERE = Path(__file__).resolve().parent
 
 
@@ -74,6 +73,7 @@ class TcoTests(unittest.TestCase):
             re.S,
         )
         self.assertIsNotNone(match)
+        assert match is not None
         payload = json.loads(match.group(1))
         self.assertEqual(payload["pod_epp_W"], model["pod_epp_W"])
         self.assertEqual(payload["onprem_cash_3yr_usd"], model["onprem_cash_3yr_usd"])

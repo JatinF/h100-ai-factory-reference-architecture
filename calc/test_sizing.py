@@ -24,8 +24,8 @@ from size_factory import (
     SPEC_GPUS_PER_NODE,
     SPEC_H100_FP8_SPARSE_TFLOPS,
     SPEC_H100_HBM3_GB,
-    SPEC_H100_NVLINK_TOTAL_GBps,
     SPEC_NDR_GBPS,
+    SPEC_H100_NVLINK_TOTAL_GBps,
     build_model,
     checkpoint_bytes,
 )
